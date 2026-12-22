@@ -1,0 +1,41 @@
+========================================================================
+TEXT FEATURE ENGINEERING PIPELINE — EXECUTION SUMMARY
+========================================================================
+Dataset: 120 product reviews (60 Web Store, 60 Mobile App)
+Sentiment split: 60 positive / 60 negative
+
+[TASK 1: PREPROCESSING]
+  lowercase=true, remove_punctuation=true, remove_stopwords=true, lemmatize=true
+  Raw tokens: 2,596 -> Processed tokens: 1,993 (-23.2%)
+  Avg tokens per review: 16.61
+
+[TASK 2: VOCABULARY CREATION]
+  Vocabulary size (V): 929 unique terms (min_df=1)
+  Lexical diversity (V / N_tokens): 46.61%
+  Top 10 Frequent Terms:
+   1. battery          tf= 24  df= 23  idf=2.6177  mean_tfidf=0.0292
+   2. charge           tf= 23  df= 22  idf=2.6603  mean_tfidf=0.0299
+   3. sound            tf= 20  df= 19  idf=2.8001  mean_tfidf=0.0264
+   4. case             tf= 19  df= 19  idf=2.8001  mean_tfidf=0.0253
+   5. noise            tf= 17  df= 17  idf=2.9054  mean_tfidf=0.0238
+   6. audio            tf= 16  df= 16  idf=2.9626  mean_tfidf=0.0226
+   7. ear              tf= 16  df= 15  idf=3.0232  mean_tfidf=0.0228
+   8. earbud           tf= 15  df= 15  idf=3.0232  mean_tfidf=0.0226
+   9. hour             tf= 15  df= 14  idf=3.0877  mean_tfidf=0.0209
+  10. completely       tf= 13  df= 12  idf=3.2308  mean_tfidf=0.0204
+
+[TASK 3 & TASK 5: FEATURE MATRICES & SPARSE MATRIX ANALYSIS]
+  OHE Matrix Shape:    (120, 929)  | nnz=1,976 | sparsity=98.23%
+  BoW Matrix Shape:    (120, 929)  | nnz=1,976 | sparsity=98.23%
+  TF-IDF Matrix Shape: (120, 929)  | nnz=1,976 | sparsity=98.23%
+  Memory Footprint:    Dense float64 = 870.94 KB | CSR Sparse = 23.63 KB (36.9x compression)
+
+[TASK 7: SENTIMENT CLASSIFICATION BENCHMARK]
+  Stratified Split: 96 train / 24 test (C=2.0, alpha=1.0)
+  Model                        Features   Accuracy   Precision   Recall   F1-Score
+  ------------------------------------------------------------------------------
+  Logistic Regression          BoW        79.2%      73.3%       91.7%    81.5%
+  Logistic Regression          TF-IDF     79.2%      73.3%       91.7%    81.5%
+  Multinomial Naive Bayes      BoW        87.5%      84.6%       91.7%    88.0%
+  Multinomial Naive Bayes      TF-IDF     87.5%      84.6%       91.7%    88.0%
+========================================================================

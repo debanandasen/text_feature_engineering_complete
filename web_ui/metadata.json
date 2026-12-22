@@ -1,0 +1,6 @@
+{
+  "name": "CorpusLab — Text Feature Engineering Pipeline",
+  "description": "Interactive NLP feature engineering workbench implementing OHE, Bag of Words, TF-IDF, sparse matrix analysis, sentiment classification, and Jupyter notebook export on real-world product reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
